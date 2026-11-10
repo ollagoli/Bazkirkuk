@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,94 +8,96 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Teko:wght@600;700&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;900&family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Teko:wght@600;700&display=swap" rel="stylesheet">    
+    
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-:root {
-    --primary-navy: #090e1a;
-    --secondary-blue: #0292c6;
-    --text-dark: #090e1a;
-    --text-muted: #64748b;
-    --bg-white: #ffffff;
-    --bg-light: #f8fafc;
-    
-    /* Preloader Renkleri */
-    --loader-tire: rgb(55, 55, 55);
-    --loader-rim: rgb(126, 126, 126);   
-    --loader-wheel: rgb(128, 128, 128);
+        :root {
+            --primary-navy: #090e1a;
+            --secondary-blue: #0292c6;
+            --text-dark: #090e1a;
+            --text-muted: #64748b;
+            --bg-white: #ffffff;
+            --bg-light: #f8fafc;
+            
+            /* Preloader Renkleri */
+            --loader-tire: rgb(55, 55, 55);
+            --loader-rim: rgb(126, 126, 126);   
+            --loader-wheel: rgb(128, 128, 128);
 
-    /* YENİ SPORTİF FONT AİLELERİ */
-    --font-sport: 'Teko', sans-serif;
-    --font-premium: 'Montserrat', sans-serif;
-}
+            /* SPORTİF FONT AİLELERİ */
+            --font-sport: 'Teko', sans-serif;
+            --font-premium: 'Montserrat', sans-serif;
+        }
 
-/* =========================================
-   1. HERO ALANI (DEVASA VE YIRTICI)
-   ========================================= */
-.main-word {
-    font-family: var(--font-sport) !important;
-    font-size: clamp(7rem, 16vw, 20rem) !important;
-    line-height: 0.75 !important;
-    color: var(--primary-navy);
-    text-transform: uppercase;
-    transition: color 0.3s ease;
-}
+        /* =========================================
+           1. HERO ALANI (DEVASA VE YIRTICI)
+           ========================================= */
+        .main-word {
+            font-family: var(--font-sport) !important;
+            font-size: clamp(7rem, 16vw, 20rem) !important;
+            line-height: 0.75 !important;
+            color: var(--primary-navy);
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
 
-.sub-word {
-    font-family: var(--font-sport) !important;
-    font-size: clamp(3rem, 6vw, 7rem) !important;
-    color: #fdda10 !important;
-    text-transform: uppercase;
-    transform: rotate(180deg);
-    writing-mode: vertical-rl;
-    margin-left: -5px;
-    text-shadow: 2px 2px 0px rgba(9, 14, 26, 0.9);
-}
+        .sub-word {
+            font-family: var(--font-sport) !important;
+            font-size: clamp(3rem, 6vw, 7rem) !important;
+            color: #fdda10 !important;
+            text-transform: uppercase;
+            transform: rotate(180deg);
+            writing-mode: vertical-rl;
+            margin-left: -5px;
+            text-shadow: 2px 2px 0px rgba(9, 14, 26, 0.9);
+        }
 
-/* =========================================
-   2. BAZ KIRKUK ÖZEL BAŞLIK TASARIMI
-   ========================================= */
-.baz-custom-header {
-    font-family: var(--font-sport) !important;
-    font-size: clamp(4rem, 8vw, 7rem) !important;
-    color: var(--primary-navy);
-    text-transform: uppercase;
-    line-height: 0.9;
-    position: relative;
-    display: inline-block;
-    letter-spacing: 1px;
-    transition: color 0.3s ease;
-}
+        /* =========================================
+           2. BAZ KIRKUK ÖZEL BAŞLIK TASARIMI
+           ========================================= */
+        .baz-custom-header {
+            font-family: var(--font-sport) !important;
+            font-size: clamp(4rem, 8vw, 7rem) !important;
+            color: var(--primary-navy);
+            text-transform: uppercase;
+            line-height: 0.9;
+            position: relative;
+            display: inline-block;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
 
-.baz-custom-header::before {
-    content: '//';
-    color: #fdda10;
-    font-style: italic;
-    margin-right: 12px;
-    font-weight: 700;
-}
+        .baz-custom-header::before {
+            content: '//';
+            color: #fdda10;
+            font-style: italic;
+            margin-right: 12px;
+            font-weight: 700;
+        }
 
-.trusted-distributor-section .baz-custom-header,
-.glass-card-header .baz-custom-header {
-    color: #ffffff;
-}
+        .trusted-distributor-section .baz-custom-header,
+        .glass-card-header .baz-custom-header {
+            color: #ffffff;
+        }
 
-/* =========================================
-   3. İKİNCİL BAŞLIKLAR (Kartlar, Özellikler)
-   ========================================= */
-.feature-item h4, 
-.trusted-item h4, 
-.row-text h4,
-.uiv-fan-card .title {
-    font-family: var(--font-premium) !important;
-    font-weight: 900 !important;
-    font-style: italic;
-    letter-spacing: -0.5px;
-    text-transform: uppercase;
-    transition: color 0.3s ease;
-}
+        /* =========================================
+           3. İKİNCİL BAŞLIKLAR
+           ========================================= */
+        .feature-item h4, 
+        .trusted-item h4, 
+        .row-text h4,
+        .uiv-fan-card .title {
+            font-family: var(--font-premium) !important;
+            font-weight: 900 !important;
+            font-style: italic;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -157,9 +159,7 @@
             overflow: hidden;
         }
 
-        #checkboxInput {
-            display: none;
-        }
+        #checkboxInput { display: none; }
 
         .icon {
             grid-column: 1 / 1;
@@ -175,19 +175,10 @@
             pointer-events: none;
         }
 
-        .icon--moon {
-            color: #212121;
-            background-color: #e8e8e8;
-            border-radius: 50%;
-        }
-        .icon--sun {
-            color: #e8e8e8;
-            background-color: #212121;
-            border-radius: 50%;
-        }
+        .icon--moon { color: #212121; background-color: #e8e8e8; border-radius: 50%; }
+        .icon--sun { color: #e8e8e8; background-color: #212121; border-radius: 50%; }
 
-        .icon--moon,
-        .icon--sun {
+        .icon--moon, .icon--sun {
             transform: rotate(0deg) scale(0);
             opacity: 0;
         }
@@ -212,15 +203,9 @@
             opacity: 0;
         }
 
-        #checkboxInput:active + .toggleSwitch {
-            transform: scale(0.94);
-        }
+        #checkboxInput:active + .toggleSwitch { transform: scale(0.94); }
         
-        .icon svg {
-            fill: currentColor !important;
-            width: 24px;
-            height: 24px;
-        }
+        .icon svg { fill: currentColor !important; width: 24px; height: 24px; }
 
         /* --- HIZLI LOADER --- */
         #loader-wrapper {
@@ -460,25 +445,6 @@
             line-height: 0.82;
         }
 
-        .main-word {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(5.5rem, 13.5vw, 15rem);
-            color: var(--primary-navy);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .sub-word {
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(2.2rem, 5vw, 5.2rem);
-            color: #8a99ad;
-            writing-mode: vertical-rl;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transform: rotate(180deg);
-            white-space: nowrap;
-        }
-
         .car-wrapper {
             position: absolute;
             right: -22%;
@@ -526,20 +492,6 @@
             max-width: 1300px;
             margin: 0 auto;
             position: relative;
-        }
-
-        .bg-s-pattern {
-            position: absolute;
-            left: -3%;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: 'Anton', sans-serif;
-            font-size: clamp(15rem, 35vw, 32rem);
-            color: #f1f5f9;
-            z-index: 1;
-            pointer-events: none;
-            line-height: 0;
-            user-select: none;
         }
 
         .feature-col {
@@ -751,70 +703,6 @@
         .uiv-fan-card .card:hover .stack .sheet:nth-child(4) { transform: rotate(28deg); }
         .uiv-fan-card .card:hover .stack .art { transform: rotate(-3deg); }
 
-        /* MOBİL UYUM */
-        @media (max-width: 992px) {
-            .fan-cards-grid { gap: 30px; }
-            .hamburger { display: flex; }
-            .hero-clone {
-                flex-direction: column;
-                justify-content: flex-start;
-                align-items: flex-start;
-                min-height: auto;
-                padding: 20px 4% 40px 4%;
-            }
-            .hero-text-block {
-                width: 100%;
-                align-items: flex-start;
-                margin-bottom: -35px;
-                margin-top: 20%;
-            }
-            .text-row {
-                width: 100%;
-                justify-content: flex-start;
-                margin-bottom: 5px;
-            }
-            .main-word {
-                font-size: clamp(3rem, 28vw, 9rem) !important;
-                line-height: 0.85 !important;
-            }
-            .sub-word { font-size: clamp(2rem, 10vw, 3.5rem) !important; }
-            .brand-logo-s {
-                padding: 8px 10px 14px 10px;
-                left: 4%;
-            }
-            .brand-logo-s img { width: 65px !important; }
-            
-            /* Mobilde menüyü düzgün itme */
-            .nav-right-actions {
-                position: relative;
-                z-index: 1002;
-                margin-left: auto;
-            }
-            .breadcrumb-container {
-                padding-left: 20px !important;
-                margin-left: 0 !important;
-            }
-            .car-wrapper {
-                position: relative;
-                right: auto;
-                top: auto;
-                transform: none;
-                width: 115%;
-                max-width: 150%;
-                margin: -133px 0 0 0;
-                left: -10%;
-            }
-            .wheel-features-grid { flex-direction: column; gap: 40px; }
-            .feature-col { width: 100%; gap: 30px; }
-            .brands-grid { grid-template-columns: 1fr; gap: 25px; }
-            .brand-card-item { height: 380px; }
-            .nav-links { display: none; }
-        }
-
-        @media (max-width: 576px) {
-            .brand-card-item { height: 320px; }
-        }
-
         /* --- BREADCRUMB STYLES --- */
         .breadcrumb-container {
             width: 100%;
@@ -979,7 +867,7 @@
         .info-text a:hover { color: var(--secondary-blue); }
         .info-text .sub-link { font-size: 0.92rem; color: #94a3b8; font-weight: 400; }
 
-        /* --- TRUSTED DISTRIBUTOR SECTION (NEW) --- */
+        /* --- TRUSTED DISTRIBUTOR SECTION --- */
         .trusted-distributor-section {
             background: #090e1a;
             padding: 100px 4% 120px 4%;
@@ -1100,6 +988,60 @@
 
         /* MOBİL & TABLET UYUMU */
         @media (max-width: 992px) {
+            .fan-cards-grid { gap: 30px; }
+            .hamburger { display: flex; }
+            .hero-clone {
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                min-height: auto;
+                padding: 20px 4% 40px 4%;
+            }
+            .hero-text-block {
+                width: 100%;
+                align-items: flex-start;
+                margin-bottom: -35px;
+                margin-top: 20%;
+            }
+            .text-row {
+                width: 100%;
+                justify-content: flex-start;
+                margin-bottom: 5px;
+            }
+            .main-word {
+                font-size: clamp(3rem, 28vw, 9rem) !important;
+                line-height: 0.85 !important;
+            }
+            .sub-word { font-size: clamp(2rem, 10vw, 3.5rem) !important; }
+            .brand-logo-s {
+                padding: 8px 10px 14px 10px;
+                left: 4%;
+            }
+            .brand-logo-s img { width: 65px !important; }
+            
+            .nav-right-actions {
+                position: relative;
+                z-index: 1002;
+                margin-left: auto;
+            }
+            .breadcrumb-container {
+                padding-left: 20px !important;
+                margin-left: 0 !important;
+            }
+            .car-wrapper {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 115%;
+                max-width: 150%;
+                margin: -133px 0 0 0;
+                left: -10%;
+            }
+            .wheel-features-grid { flex-direction: column; gap: 40px; }
+            .feature-col { width: 100%; gap: 30px; }
+            .nav-links { display: none; }
+            
             .contact-map-wrapper { flex-direction: column; padding: 0; min-height: auto; }
             .glass-contact-card {
                 max-width: 100%;
@@ -1114,7 +1056,7 @@
         }
     </style>
 </head>
-<body data-barba="wrapper">
+<body>
 
     <!-- Loader -->
     <div id="loader-wrapper">
@@ -1131,11 +1073,11 @@
 
     <!-- Header Navbar -->
     <header class="navbar-clone">
-        <a href="#" class="brand-logo-s"><img src="logo.png" alt="logo"></a>
+        <a href="index.html" class="brand-logo-s"><img src="logo.png" alt="logo"></a>
         
         <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="index.html#tires">Wholesale Catalog</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tires.html">Wholesale Catalog</a></li>
             <li><a href="index.html#marquee">Brands</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="index.html#contact-about">Contact</a></li>
@@ -1158,7 +1100,6 @@
             </label>
 
             <div class="action-icons">
-                <!-- SVG Hamburger Butonu -->
                 <label class="hamburger">
                     <input type="checkbox" id="hamburger-toggle">
                     <svg viewBox="0 0 32 32">
@@ -1174,14 +1115,14 @@
     <div class="mobile-nav-overlay" id="mobile-menu">
         <ul>
             <li><a href="index.html" class="mobile-link">Home</a></li>
-            <li><a href="index.html#tires" class="mobile-link">Wholesale Catalog</a></li>
+            <li><a href="tires.html" class="mobile-link">Wholesale Catalog</a></li>
             <li><a href="index.html#marquee" class="mobile-link">Brands</a></li>
             <li><a href="about.html" class="mobile-link">About Us</a></li>
             <li><a href="index.html#contact-about" class="mobile-link">Contact</a></li>
         </ul>
     </div>
 
-    <main data-barba="container" data-barba-namespace="home">
+    <main>
         <!-- Breadcrumb Navigation -->
         <nav class="breadcrumb-container" aria-label="breadcrumb">
             <ol class="breadcrumb-list" id="breadcrumb-list">
@@ -1252,7 +1193,7 @@
                     <img src="kenda-removebg-preview.png" alt="Brand 2" class="marquee-brand-img">
                     <img src="JK-Tyre-logo-scaled.png" alt="Brand 3" class="marquee-brand-img">
                     <img src="hifly-removebg-preview.png" alt="Brand 4" class="marquee-brand-img">
-                     <img src="rovelo-logo.webp" alt="Brand 4" class="marquee-brand-img">
+                    <img src="rovelo-logo.webp" alt="Brand 5" class="marquee-brand-img">
                 </div>
             </div>
         </section>
@@ -1421,214 +1362,231 @@
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.9.7/dist/barba.umd.min.js"></script>
 
     <script>
-    // --- 1. Lenis Smooth Scroll ---
-    const lenis = new Lenis({ duration: 1.2, smooth: true });
-    function raf(time) { 
-        lenis.raf(time); 
-        requestAnimationFrame(raf); 
-    }
-    requestAnimationFrame(raf);
+    (function () {
+        'use strict';
 
-    // --- 2. GSAP & ScrollTrigger ---
-    gsap.registerPlugin(ScrollTrigger);
-
-    // --- 3. Preloader Fonksiyonları ---
-    function hidePreloader(container) {
-        const preloader = document.getElementById('loader-wrapper');
-        const currentMain = container ? container : document.querySelector('main');
-
-        setTimeout(() => {
-            if (preloader) {
-                preloader.style.opacity = '0';
-                setTimeout(() => {
-                    preloader.style.visibility = 'hidden';
-                    if (currentMain) currentMain.classList.add('visible');
-                    initAnimations(container);
-                    generateBreadcrumb();
-                }, 300);
-            } else if (currentMain) {
-                currentMain.classList.add('visible');
-                initAnimations(container);
-                generateBreadcrumb();
-            }
-        }, 300);
-    }
-
-    function showPreloader() {
-        const preloader = document.getElementById('loader-wrapper');
-        if (preloader) {
-            preloader.style.visibility = 'visible';
-            preloader.style.opacity = '1';
-        }
-    }
-
-    // --- 4. Barba.js Yapılandırması ---
-    barba.init({
-        prevent: ({ el }) => el.hasAttribute('data-barba-prevent'),
-        transitions: [{
-            name: 'fast-transition',
-            leave() {
-                showPreloader();
-                return new Promise(resolve => setTimeout(resolve, 300));
-            },
-            enter(data) {
-                ScrollTrigger.getAll().forEach(t => t.kill());
-                window.scrollTo(0, 0);
-
-                const nextContainer = data.next.container;
-                hidePreloader(nextContainer);
-            }
-        }]
-    });
-
-    window.addEventListener('load', () => hidePreloader());
-
-    // --- 5. Sayfa Animasyonları ---
-    function initAnimations(scope) {
-        const context = scope || document;
-        ScrollTrigger.refresh();
-
-        gsap.from(context.querySelectorAll('.gsap-fade-right'), { x: -60, opacity: 0, duration: 1, ease: 'power3.out' });
-        gsap.from(context.querySelectorAll('.gsap-fade-left'), { x: 60, opacity: 0, duration: 1, ease: 'power3.out' });
+        /* ---------- 1. Lenis Smooth Scroll ---------- */
+        const lenis = new Lenis({ duration: 1.2, smooth: true });
         
-        gsap.utils.toArray(context.querySelectorAll('.gsap-fade-up')).forEach(element => {
-            gsap.from(element, {
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 85%'
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time)=>{ lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+
+        // Hash (Çapa) linklerine tıklandığında yumuşak kaydırma
+        document.querySelectorAll('a[href^="index.html#"], a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                const hash = href.includes('#') ? href.split('#')[1] : '';
+                
+                // Eğer hedef aynı sayfa içindeyse
+                if (hash && (href.startsWith('#') || window.location.pathname.endsWith('index.html') || window.location.pathname === '/')) {
+                    const target = document.getElementById(hash);
+                    if (target) {
+                        e.preventDefault();
+                        lenis.scrollTo(target, { offset: -80 }); 
+                        history.pushState(null, null, `#${hash}`);
+                    }
                 }
             });
         });
 
-        const marquee = context.querySelector('#js-marquee');
-        if (marquee) {
-            const marqueeItem = marquee.querySelector('.marquee-item');
-            if (marqueeItem && marquee.children.length === 1) {
-                marquee.appendChild(marqueeItem.cloneNode(true));
-                marquee.appendChild(marqueeItem.cloneNode(true));
-                marquee.appendChild(marqueeItem.cloneNode(true));
-            }
-            if (marqueeItem) {
-                const singleWidth = marqueeItem.offsetWidth;
-                gsap.to(marquee, {
-                    x: -singleWidth,
-                    duration: 15,
-                    ease: 'none',
-                    repeat: -1
+        /* ---------- 2. GSAP & ScrollTrigger ---------- */
+        gsap.registerPlugin(ScrollTrigger);
+
+        /* ---------- 3. Preloader Fonksiyonları ---------- */
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('loader-wrapper');
+            const main = document.querySelector('main');
+
+            setTimeout(() => {
+                if (preloader) {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => {
+                        preloader.style.visibility = 'hidden';
+                        if (main) main.classList.add('visible');
+                        initAnimations();
+                        generateBreadcrumb();
+                        updateNavbarActiveState();
+                    }, 300);
+                }
+            }, 300);
+        });
+
+        /* ---------- 4. Navbar Aktiflik Güncelleyici ---------- */
+        function updateNavbarActiveState() {
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const hash = window.location.hash;
+            const allLinks = document.querySelectorAll('.nav-links li a, .mobile-nav-overlay ul li a');
+
+            allLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+
+                if (path.includes('about.html')) {
+                    if (href.includes('about.html')) link.classList.add('active');
+                } else if (path.includes('tires.html')) {
+                    if (href.includes('tires.html')) link.classList.add('active');
+                } else {
+                    if (hash && href.includes(hash)) {
+                        link.classList.add('active');
+                    } else if (!hash && (href === 'index.html' || href === './' || href === '/' || href === '')) {
+                        link.classList.add('active');
+                    }
+                }
+            });
+        }
+
+        /* ---------- 5. Sayfa Animasyonları ---------- */
+        function initAnimations() {
+            ScrollTrigger.refresh();
+
+            document.querySelectorAll('.gsap-fade-right').forEach(el => {
+                gsap.from(el, { x: -60, opacity: 0, duration: 1, ease: 'power3.out' });
+            });
+            document.querySelectorAll('.gsap-fade-left').forEach(el => {
+                gsap.from(el, { x: 60, opacity: 0, duration: 1, ease: 'power3.out' });
+            });
+            document.querySelectorAll('.gsap-fade-up').forEach(el => {
+                gsap.from(el, {
+                    y: 50, opacity: 0, duration: 1, ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: 'top 85%' }
                 });
-            }
-        }
-    }
+            });
+            document.querySelectorAll('.gsap-zoom').forEach(el => {
+                gsap.from(el, { scale: 0.8, opacity: 0, duration: 1, ease: 'power3.out' });
+            });
 
-    // --- 6. Dynamic Breadcrumb Generator ---
-    function generateBreadcrumb() {
-        const breadcrumbList = document.getElementById('breadcrumb-list');
-        if (!breadcrumbList) return;
-
-        breadcrumbList.innerHTML = '';
-
-        const currentHash = window.location.hash;
-        const currentPath = window.location.pathname.split('/').filter(p => p && p !== 'index.html');
-
-        let activeTitle = '';
-
-        if (currentHash && currentHash !== '#') {
-            const sectionName = currentHash.replace('#', '');
-            if (sectionName === 'tires') activeTitle = 'Wholesale Catalog';
-            else if (sectionName === 'contact-about') activeTitle = 'Contact Us';
-            else activeTitle = sectionName.charAt(0).toUpperCase() + sectionName.slice(1);
-        } 
-        else if (currentPath.length > 0) {
-            let lastSegment = currentPath[currentPath.length - 1].replace('.html', '');
-            if (lastSegment !== 'index' && lastSegment !== '') {
-                activeTitle = lastSegment.replace('-', ' ');
-                activeTitle = activeTitle.charAt(0).toUpperCase() + activeTitle.slice(1);
+            // Marquee
+            const marquee = document.querySelector('#js-marquee');
+            if (marquee && !marquee.dataset.initialized) {
+                marquee.dataset.initialized = 'true';
+                const marqueeItem = marquee.querySelector('.marquee-item');
+                if (marqueeItem && marquee.children.length === 1) {
+                    marquee.appendChild(marqueeItem.cloneNode(true));
+                    marquee.appendChild(marqueeItem.cloneNode(true));
+                    marquee.appendChild(marqueeItem.cloneNode(true));
+                }
+                if (marqueeItem) {
+                    const singleWidth = marqueeItem.offsetWidth;
+                    gsap.to(marquee, {
+                        x: -singleWidth, duration: 15, ease: 'none', repeat: -1
+                    });
+                }
             }
         }
 
-        if (!activeTitle) {
-            const homeActiveLi = document.createElement('li');
-            homeActiveLi.className = 'active';
-            homeActiveLi.setAttribute('aria-current', 'page');
-            homeActiveLi.textContent = 'Home';
-            breadcrumbList.appendChild(homeActiveLi);
-        } else {
-            const homeLi = document.createElement('li');
-            homeLi.innerHTML = '<a href="index.html">Home</a>';
-            breadcrumbList.appendChild(homeLi);
+        /* ---------- 6. Dynamic Breadcrumb Generator ---------- */
+        function generateBreadcrumb() {
+            const breadcrumbList = document.getElementById('breadcrumb-list');
+            if (!breadcrumbList) return;
 
-            const separator = document.createElement('li');
-            separator.innerHTML = '<i class="fas fa-chevron-right"></i>';
-            breadcrumbList.appendChild(separator);
+            breadcrumbList.innerHTML = '';
 
-            const activeLi = document.createElement('li');
-            activeLi.className = 'active';
-            activeLi.setAttribute('aria-current', 'page');
-            activeLi.textContent = activeTitle;
-            breadcrumbList.appendChild(activeLi);
-        }
-    }
+            const currentHash = window.location.hash;
+            const currentPath = window.location.pathname.split('/').filter(p => p && p !== 'index.html');
 
-    window.addEventListener('hashchange', generateBreadcrumb);
+            let activeTitle = '';
 
-    // --- 7. Hamburger Menü & Scroll Dinleyicisi ---
-    lenis.on('scroll', () => {
-        const hamburgerToggle = document.getElementById('hamburger-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
+            if (currentHash && currentHash !== '#') {
+                const sectionName = currentHash.replace('#', '');
+                if (sectionName === 'tires') activeTitle = 'Wholesale Catalog';
+                else if (sectionName === 'contact-about') activeTitle = 'Contact Us';
+                else activeTitle = sectionName.charAt(0).toUpperCase() + sectionName.slice(1);
+            } 
+            else if (currentPath.length > 0) {
+                let lastSegment = currentPath[currentPath.length - 1].replace('.html', '');
+                if (lastSegment !== 'index' && lastSegment !== '') {
+                    if (lastSegment === 'tires') activeTitle = 'Wholesale Catalog';
+                    else if (lastSegment === 'about') activeTitle = 'About Us';
+                    else {
+                        activeTitle = lastSegment.replace('-', ' ');
+                        activeTitle = activeTitle.charAt(0).toUpperCase() + activeTitle.slice(1);
+                    }
+                }
+            }
 
-        if (hamburgerToggle && hamburgerToggle.checked) {
-            hamburgerToggle.checked = false;
-            if (mobileMenu) {
-                mobileMenu.classList.remove('active');
+            if (!activeTitle) {
+                const homeActiveLi = document.createElement('li');
+                homeActiveLi.className = 'active';
+                homeActiveLi.setAttribute('aria-current', 'page');
+                homeActiveLi.textContent = 'Home';
+                breadcrumbList.appendChild(homeActiveLi);
+            } else {
+                const homeLi = document.createElement('li');
+                homeLi.innerHTML = '<a href="index.html">Home</a>';
+                breadcrumbList.appendChild(homeLi);
+
+                const separator = document.createElement('li');
+                separator.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                breadcrumbList.appendChild(separator);
+
+                const activeLi = document.createElement('li');
+                activeLi.className = 'active';
+                activeLi.setAttribute('aria-current', 'page');
+                activeLi.textContent = activeTitle;
+                breadcrumbList.appendChild(activeLi);
             }
         }
-    });
 
-    document.addEventListener('change', (e) => {
-        if (e.target.id === 'hamburger-toggle') {
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (mobileMenu) {
-                mobileMenu.classList.toggle('active', e.target.checked);
-            }
-        }
-    });
+        window.addEventListener('hashchange', () => {
+            generateBreadcrumb();
+            updateNavbarActiveState();
+        });
 
-    document.addEventListener('click', (e) => {
-        if (e.target.classList.contains('mobile-link')) {
+        /* ---------- 7. Hamburger Menü & Scroll Dinleyicisi ---------- */
+        lenis.on('scroll', () => {
             const hamburgerToggle = document.getElementById('hamburger-toggle');
             const mobileMenu = document.getElementById('mobile-menu');
-            if (hamburgerToggle) hamburgerToggle.checked = false;
-            if (mobileMenu) mobileMenu.classList.remove('active');
-        }
-    });
 
-    // --- 8. Theme Toggle & Persistent Dark Mode Logic ---
-    const themeToggle = document.getElementById('checkboxInput');
-    const body = document.body;
-    
-    // Tarayıcı hafızasını kontrol et (Önceki giriş var mı?)
-    if (localStorage.getItem('theme') === 'dark') {
-        body.classList.add('dark-mode');
-        themeToggle.checked = true;
-    }
+            if (hamburgerToggle && hamburgerToggle.checked) {
+                hamburgerToggle.checked = false;
+                if (mobileMenu) {
+                    mobileMenu.classList.remove('active');
+                }
+            }
+        });
 
-    // Toggle butonuna tıklandığında temayı değiştir
-    themeToggle.addEventListener('change', () => {
-        if (themeToggle.checked) {
+        document.addEventListener('change', (e) => {
+            if (e.target.id === 'hamburger-toggle') {
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu) {
+                    mobileMenu.classList.toggle('active', e.target.checked);
+                }
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('mobile-link')) {
+                const hamburgerToggle = document.getElementById('hamburger-toggle');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (hamburgerToggle) hamburgerToggle.checked = false;
+                if (mobileMenu) mobileMenu.classList.remove('active');
+            }
+        });
+
+        /* ---------- 8. Theme Toggle & Persistent Dark Mode Logic ---------- */
+        const themeToggle = document.getElementById('checkboxInput');
+        const body = document.body;
+        
+        if (localStorage.getItem('theme') === 'dark') {
             body.classList.add('dark-mode');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            body.classList.remove('dark-mode');
-            localStorage.setItem('theme', 'light');
+            if (themeToggle) themeToggle.checked = true;
         }
-    });
+
+        if (themeToggle) {
+            themeToggle.addEventListener('change', () => {
+                if (themeToggle.checked) {
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+    })();
     </script>
 </body>
 </html>

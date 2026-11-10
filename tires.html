@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesale Tire Catalog - Baz Kirkuk</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;900&family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Teko:wght@600;700&display=swap" rel="stylesheet">    
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-navy: #090e1a;
+            --secondary-blue: #0292c6;
+            --brand-yellow: #fdda10;
+            --text-dark: #090e1a;
+            --text-muted: #64748b;
+            --bg-white: #ffffff;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --font-sport: 'Teko', sans-serif;
+            --font-premium: 'Montserrat', sans-serif;
+            
+            --loader-tire: rgb(55, 55, 55);
+            --loader-rim: rgb(126, 126, 126);
+            --loader-wheel: rgb(128, 128, 128);
+        }
+
+        body.dark-mode {
+            --primary-navy: #f8fafc;
+            --text-dark: #f8fafc;
+            --bg-white: #0a0f1d;
+            --bg-light: #121826;
+            --card-bg: #111827;
+            --border-color: #1f2937;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; outline: none; }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* --- PRELOADER --- */
+        #loader-wrapper {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: var(--bg-white); display: flex; justify-content: center; align-items: center;
+            z-index: 10000; transition: opacity 0.4s ease-out, visibility 0.4s ease-out;
+        }
+        .loader { overflow: hidden; position: relative; }
+        .wheel-svg { fill: var(--loader-wheel); width: 80px; height: 80px; animation: rolling 0.8s linear infinite; }
+        #rim { fill: var(--loader-rim); }
+        #tire { fill: var(--loader-tire); }
+        .road { position: absolute; margin-top: -4px; width: 100%; height: 8px; border-radius: 4px; background-color: var(--loader-tire); animation: road-move 1.5s linear infinite; }
+        @keyframes rolling { to { transform: rotate(-360deg); } }
+        @keyframes road-move { from { transform: translateX(140%); } to { transform: translateX(-100%); } }
+
+        main { opacity: 0; visibility: hidden; transition: opacity 0.6s ease-in-out; }
+        main.visible { opacity: 1; visibility: visible; }
+
+        /* --- NAVBAR --- */
+        .navbar-clone {
+            width: 100%; padding: 0 4%; display: flex; justify-content: flex-end; align-items: center;
+            background: var(--bg-white); position: relative; z-index: 1000; direction: ltr; height: 75px;
+            transition: background-color 0.3s ease;
+        }
+        .brand-logo-s {
+            position: absolute; top: 0; left: 4%; background-color: var(--brand-yellow);
+            padding: 12px 18px 22px 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+            z-index: 1001; display: flex; align-items: center; justify-content: center; text-decoration: none;
+        }
+        .brand-logo-s img { width: 95px; height: auto; display: block; object-fit: contain; }
+        .nav-links { display: flex; align-items: center; gap: clamp(20px, 2.5vw, 40px); list-style: none; margin: 0; }
+        .nav-links li a {
+            text-decoration: none; color: var(--primary-navy); font-family: 'Inter', sans-serif;
+            font-weight: 700; font-size: 0.95rem; transition: color 0.3s ease; position: relative; white-space: nowrap;
+        }
+        .nav-links li a:hover, .nav-links li a.active { color: var(--secondary-blue); }
+        .nav-links li a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background-color: var(--secondary-blue); transition: width 0.3s ease;
+        }
+        .nav-links li a:hover::after, .nav-links li a.active::after { width: 100%; }
+        .nav-right-actions { display: flex; align-items: center; gap: 15px; margin-left: clamp(20px, 2.5vw, 40px); }
+
+        /* --- THEME TOGGLE --- */
+        .toggleSwitch {
+            width: 44px; height: 44px; display: grid; border-radius: 50%; position: relative;
+            place-items: center; cursor: pointer; transition: transform 0.2s ease; line-height: 1; overflow: hidden;
+        }
+        #checkboxInput { display: none; }
+        .icon {
+            grid-column: 1/1; grid-row: 1/1; width: 100%; height: 100%; display: grid; place-items: center;
+            z-index: 2; transform-origin: center center; transition: transform 500ms ease, opacity 300ms ease;
+            opacity: 0; pointer-events: none;
+        }
+        .icon--moon { color: #212121; background-color: #e8e8e8; border-radius: 50%; }
+        .icon--sun { color: #e8e8e8; background-color: #212121; border-radius: 50%; }
+        #checkboxInput:not(:checked) + .toggleSwitch .icon--sun { transform: rotate(360deg) scale(1); opacity: 1; }
+        #checkboxInput:not(:checked) + .toggleSwitch .icon--moon { transform: rotate(0deg) scale(0); opacity: 0; }
+        #checkboxInput:checked + .toggleSwitch .icon--moon { transform: rotate(360deg) scale(1); opacity: 1; }
+        #checkboxInput:checked + .toggleSwitch .icon--sun { transform: rotate(0deg) scale(0); opacity: 0; }
+        .icon svg { fill: currentColor !important; width: 24px; height: 24px; }
+
+        /* --- HAMBURGER & MOBILE NAV --- */
+        .hamburger { cursor: pointer; display: none; align-items: center; justify-content: center; }
+        .hamburger input { display: none; }
+        .hamburger svg { height: 2.2em; transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1); }
+        .line {
+            fill: none; stroke: var(--primary-navy); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3;
+            transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+        }
+        .line-top-bottom { stroke-dasharray: 12 63; }
+        .hamburger input:checked + svg { transform: rotate(-45deg); }
+        .hamburger input:checked + svg .line-top-bottom { stroke-dasharray: 20 300; stroke-dashoffset: -32.42; }
+        
+        .mobile-nav-overlay {
+            position: fixed; top: 70px; left: 0; width: 100%; background: var(--bg-white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center;
+            padding: 0; max-height: 0; overflow: hidden; z-index: 99; direction: ltr;
+            transition: max-height 0.3s cubic-bezier(0.25, 1, 0.5, 1), padding 0.3s ease, background-color 0.3s ease;
+        }
+        .mobile-nav-overlay.active { max-height: 350px; padding: 20px 0; border-bottom: 2px solid var(--secondary-blue); }
+        .mobile-nav-overlay ul { list-style: none; display: flex; flex-direction: column; gap: 20px; text-align: center; width: 100%; }
+        .mobile-nav-overlay ul li a {
+            text-decoration: none; color: var(--primary-navy); font-size: 1.2rem;
+            font-weight: 700; font-family: 'Inter', sans-serif; transition: color 0.2s;
+        }
+
+        /* --- BREADCRUMB --- */
+        .breadcrumb-container { width: 100%; padding: 18px 4% 0 160px; background-color: var(--bg-white); direction: ltr; z-index: 10; position: relative; transition: background-color 0.3s ease; }
+        .breadcrumb-list { display: flex; align-items: center; gap: 10px; list-style: none; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; }
+        .breadcrumb-list a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .breadcrumb-list a:hover { color: var(--secondary-blue); }
+        .breadcrumb-list i { font-size: 0.7rem; color: #94a3b8; }
+        .breadcrumb-list li.active { color: var(--primary-navy); font-weight: 700; }
+
+        /* --- CATALOG HERO --- */
+        .catalog-hero {
+            padding: 60px 4% 20px; text-align: center; background: var(--bg-white);
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 40px 40px; position: relative;
+        }
+        .catalog-hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, var(--bg-white) 30%, transparent 100%); z-index: 1; pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .baz-custom-header {
+            font-family: var(--font-sport); font-size: clamp(3.5rem, 8vw, 7rem);
+            color: var(--primary-navy); text-transform: uppercase; line-height: 0.9;
+            letter-spacing: 1px; margin-bottom: 15px; position: relative; display: inline-block;
+        }
+        .baz-custom-header::before { content: '//'; color: var(--brand-yellow); font-style: italic; margin-right: 12px; font-weight: 700; }
+        .catalog-subtitle { font-family: 'Inter', sans-serif; color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* --- FILTER BAR --- */
+        .filter-section {
+            padding: 30px 4%; background: var(--bg-white); position: sticky; top: 0; z-index: 90;
+            border-bottom: 1px solid var(--border-color); transition: box-shadow 0.3s ease;
+        }
+        .filter-section.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        
+        .filter-group { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        
+        .filter-label { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-right: 15px; }
+        
+        .filter-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+        
+        .cat-btn {
+            padding: 8px 22px; border: 2px solid var(--border-color); background: transparent;
+            border-radius: 30px; font-family: var(--font-premium); font-weight: 800; font-style: italic;
+            font-size: 0.85rem; color: var(--text-muted); cursor: pointer; text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cat-btn:hover { border-color: var(--primary-navy); color: var(--primary-navy); transform: translateY(-2px); }
+        .cat-btn.active { background: var(--primary-navy); border-color: var(--primary-navy); color: var(--bg-white); box-shadow: 0 10px 20px rgba(9,14,26,0.15); }
+
+        .brand-btn {
+            padding: 5px 16px; border: 1px solid var(--border-color); background: var(--bg-light);
+            border-radius: 20px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.8rem;
+            color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;
+        }
+        .brand-btn:hover { border-color: var(--secondary-blue); color: var(--secondary-blue); }
+        .brand-btn.active { background: var(--secondary-blue); border-color: var(--secondary-blue); color: #fff; }
+
+        /* --- PRODUCT GRID --- */
+        .catalog-grid-wrapper { padding: 40px 4% 100px; background: var(--bg-white); transition: background-color 0.3s ease; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
+
+        /* --- PRODUCT CARD --- */
+        .product-card {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
+            overflow: hidden; transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            display: flex; flex-direction: column; position: relative;
+            opacity: 1; 
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: transparent; }
+
+        .brand-badge {
+            position: absolute; top: 15px; left: 15px; background: var(--primary-navy); color: var(--bg-white);
+            font-size: 0.7rem; font-weight: 800; padding: 4px 12px; border-radius: 4px; text-transform: uppercase;
+            z-index: 2; letter-spacing: 1.5px; font-family: var(--font-premium);
+        }
+
+        .product-image {
+            width: 100%; height: 240px; background: var(--bg-light); display: flex;
+            align-items: center; justify-content: center; padding: 25px;
+            border-bottom: 1px solid var(--border-color); position: relative; overflow: hidden;
+        }
+        .product-image img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .product-card:hover .product-image img { transform: scale(1.08) rotate(-2deg); }
+
+        .product-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title {
+            font-family: var(--font-premium); font-weight: 900; font-style: italic; font-size: 1.4rem;
+            color: var(--primary-navy); text-transform: uppercase; margin-bottom: 15px; line-height: 1.1;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        
+        .product-specs { list-style: none; margin-bottom: 20px; flex-grow: 1; }
+        .product-specs li {
+            font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--text-muted);
+            margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px dashed var(--border-color); padding-bottom: 6px;
+        }
+        .product-specs li strong { color: var(--text-dark); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .product-specs li strong i { color: var(--secondary-blue); font-size: 0.75rem; width: 14px; text-align: center; }
+
+        .cert-badges { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .cert-badge {
+            font-family: 'Inter', sans-serif; font-size: 0.6rem; font-weight: 800; color: var(--text-muted);
+            border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
+        }
+
+        .btn-quote {
+            display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+            padding: 12px; text-align: center; background: transparent; color: var(--primary-navy);
+            text-decoration: none; border-radius: 8px; border: 2px solid var(--border-color);
+            font-family: var(--font-premium); font-weight: 800; font-style: italic; text-transform: uppercase;
+            font-size: 0.85rem; transition: all 0.3s ease;
+        }
+        .btn-quote i { transition: transform 0.3s ease; }
+        .btn-quote:hover { background: #25D366; border-color: #25D366; color: #fff; }
+        .btn-quote:hover i { transform: scale(1.2); }
+
+        /* --- EMPTY STATE --- */
+        .empty-state { display: none; text-align: center; padding: 80px 20px; grid-column: 1 / -1; }
+        .empty-state i { font-size: 4rem; color: var(--text-muted); margin-bottom: 20px; opacity: 0.5; }
+        .empty-state h3 { font-family: var(--font-premium); font-size: 2rem; color: var(--primary-navy); margin-bottom: 10px; font-style: italic; }
+        .empty-state p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .footer-bottom { background: #060912; text-align: center; padding: 25px 4%; color: #64748b; font-size: 0.88rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; }
+            .brand-logo-s { padding: 8px 10px 14px 10px; left: 4%; }
+            .brand-logo-s img { width: 65px !important; }
+            .nav-right-actions { position: relative; z-index: 1002; margin-left: auto; }
+            .breadcrumb-container { padding-left: 20px !important; margin-left: 0 !important; }
+            .filter-section { padding: 20px 4%; }
+        }
+        @media (max-width: 768px) {
+            .filter-label { display: none; }
+            .cat-btn { padding: 6px 16px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="loader-wrapper">
+        <div class="loader">
+            <svg viewBox="0 0 254.532 254.532" class="wheel-svg">
+                <g>
+                    <path d="M127.267,0C57.092,0,0,57.091,0,127.266s57.092,127.266,127.267,127.266c70.174,0,127.266-57.091,127.266-127.266S197.44,0,127.267,0z M127.267,217.656c-49.922,0-90.391-40.468-90.391-90.39s40.469-90.39,90.391-90.39c49.92,0,90.39,40.468,90.39,90.39S177.186,217.656,127.267,217.656z" id="tire"></path>
+                    <path d="M127.267,48.578c-43.39,0-78.689,35.299-78.689,78.688c0,43.389,35.3,78.688,78.689,78.688c43.389,0,78.688-35.299,78.688-78.688C205.955,83.877,170.655,48.578,127.267,48.578z M195.878,122.249h-38.18c-0.78-4.825-2.686-9.275-5.435-13.079l26.954-26.954C188.679,93.112,194.771,106.996,195.878,122.249z M132.204,58.648c15.244,1.087,29.123,7.156,40.025,16.591l-26.948,26.949c-3.804-2.748-8.253-4.653-13.077-5.433V58.648z M122.329,58.648v38.106c-4.824,0.78-9.274,2.685-13.078,5.434L82.302,75.24C93.204,65.805,107.085,59.735,122.329,58.648z M75.313,82.217l26.955,26.954c-2.749,3.803-4.654,8.253-5.434,13.077h-38.18C59.761,106.996,65.853,93.113,75.313,82.217z M58.643,132.123h38.192c0.779,4.824,2.685,9.274,5.434,13.078l-27.029,27.029C65.788,161.308,59.714,147.398,58.643,132.123z M122.329,195.884c-15.285-1.09-29.197-7.188-40.113-16.666l27.035-27.035c3.804,2.749,8.254,4.654,13.078,5.434V195.884z M122.329,147.459v0.072c-2.131-0.518-4.131-1.36-5.953-2.474l0.047-0.047c-2.85-1.738-5.244-4.132-6.982-6.983l-0.046,0.046c-1.114-1.822-1.956-3.821-2.474-5.952h0.071c-0.385-1.585-0.611-3.233-0.611-4.937c0-1.704,0.227-3.352,0.611-4.937h-0.071c0.518-2.13,1.359-4.129,2.474-5.951l0.046,0.046c1.738-2.85,4.133-5.245,6.982-6.982l-0.047-0.047c1.822-1.114,3.822-1.957,5.953-2.474v0.072c1.586-0.385,3.233-0.612,4.938-0.612s3.352,0.227,4.938,0.612v-0.072c2.131,0.518,4.13,1.359,5.951,2.473l-0.047,0.047c2.851,1.737,5.245,4.132,6.983,6.982l0.046-0.046c1.115,1.822,1.957,3.822,2.475,5.953h-0.071c0.385,1.585,0.611,3.233,0.611,4.937c0,1.704-0.227,3.352-0.611,4.937h0.071c-0.518,2.131-1.359,4.131-2.475,5.953l-0.046-0.046c-1.738,2.85-4.133,5.244-6.983,6.982l0.047,0.046c-1.821,1.114-3.82,1.956-5.951,2.474v-0.072c-1.586,0.385-3.233,0.612-4.938,0.612S123.915,147.845,122.329,147.459z M132.204,195.884v-38.267c4.824-0.78,9.273-2.685,13.077-5.433l27.034,27.034C161.4,188.696,147.488,194.794,132.204,195.884z M179.292,172.23l-27.028-27.028c2.749-3.804,4.654-8.254,5.435-13.079h38.191C194.818,147.398,188.745,161.308,179.292,172.23z" id="rim"></path>
+                </g>
+            </svg>
+            <div class="road"></div>
+        </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <header class="navbar-clone">
+        <a href="index.html" class="brand-logo-s"><img src="logo.png" alt="Baz Kirkuk Logo"></a>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tires.html">Wholesale Catalog</a></li>
+            <li><a href="index.html#marquee">Brands</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#contact-about">Contact</a></li>
+        </ul>
+
+        <div class="nav-right-actions">
+            <input id="checkboxInput" type="checkbox" />
+            <label class="toggleSwitch" for="checkboxInput">
+              <div class="icon icon--moon">
+                <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <div class="icon icon--sun">
+                <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+                </svg>
+              </div>
+            </label>
+
+            <div class="action-icons">
+                <label class="hamburger">
+                    <input type="checkbox" id="hamburger-toggle">
+                    <svg viewBox="0 0 32 32">
+                        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+                        <path class="line" d="M7 16 27 16"></path>
+                    </svg>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-nav-overlay" id="mobile-menu">
+        <ul>
+            <li><a href="index.html" class="mobile-link">Home</a></li>
+            <li><a href="tires.html" class="mobile-link">Wholesale Catalog</a></li>
+            <li><a href="index.html#marquee" class="mobile-link">Brands</a></li>
+            <li><a href="about.html" class="mobile-link">About Us</a></li>
+            <li><a href="index.html#contact-about" class="mobile-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-container" aria-label="breadcrumb">
+            <ol class="breadcrumb-list" id="breadcrumb-list"></ol>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="catalog-hero">
+            <div class="hero-content">
+                <h1 class="baz-custom-header gsap-fade-up">WHOLESALE TIRE CATALOG</h1>
+                <p class="catalog-subtitle gsap-fade-up">Explore our container-level B2B inventory. Direct factory imports, certified quality, and optimal wholesale pricing for regional fleets and retailers.</p>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section" id="filter-section">
+            <div class="filter-group">
+                <div class="filter-row">
+                    <span class="filter-label">Category:</span>
+                    <button class="cat-btn active" data-category="all">All Tires</button>
+                    <button class="cat-btn" data-category="passenger">Passenger & SUV</button>
+                    <button class="cat-btn" data-category="commercial">Commercial Truck</button>
+                    <button class="cat-btn" data-category="offroad">4x4 & Off-Road</button>
+                </div>
+                <div class="filter-row" style="margin-top: 10px;">
+                    <span class="filter-label">Brand:</span>
+                    <button class="brand-btn active" data-brand="all">All Brands</button>
+                    <button class="brand-btn" data-brand="cordiant">Cordiant</button>
+                    <button class="brand-btn" data-brand="kenda">Kenda</button>
+                    <button class="brand-btn" data-brand="jktyre">JK Tyre</button>
+                    <button class="brand-btn" data-brand="hifly">Hifly</button>
+                    <button class="brand-btn" data-brand="rovelo">Rovelo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="catalog-grid-wrapper">
+            <div class="catalog-grid" id="catalog-grid">
+                
+                <!-- Product 1: Cordiant Snow Cross 2 -->
+                <div class="product-card gsap-catalog-item" data-category="passenger" data-brand="cordiant">
+                    <div class="brand-badge">Cordiant</div>
+                    <div class="product-image">
+                        <img src="https://irkutsk.avtoshina24.ru/goodsimg/a963b7d2-2d11-11ee-80fb-b4969152597d.jpg" alt="Cordiant Snow Cross 2">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">SNOW CROSS 2</h3>
+                        <ul class="product-specs">
+                            <li><strong><i class="fas fa-ruler-combined"></i> Size:</strong> 205/55 R16</li>
+                            <li><strong><i class="fas fa-weight-hanging"></i> Load/Speed:</strong> 91H</li>
+                            <li><strong><i class="fas fa-layer-group"></i> Tread Depth:</strong> 9.5 mm</li>
+                            <li><strong><i class="fas fa-tachometer-alt"></i> Pattern:</strong> Winter</li>
+                            <li><strong><i class="fas fa-boxes"></i> MOQ:</strong> 50 Units</li>
+                        </ul>
+                        <div class="cert-badges">
+                            <span class="cert-badge">ISO 9001</span>
+                            <span class="cert-badge">E-MARK</span>
+                        </div>
+                        <a href="https://wa.me/9647719639457?text=Inquiry:%20Bulk%20Quote%20for%20Cordiant%20Snow%20Cross%202" target="_blank" class="btn-quote">Request Bulk Quote <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product 2: Cordiant Snow Cross 2 SUV -->
+                <div class="product-card gsap-catalog-item" data-category="passenger" data-brand="cordiant">
+                    <div class="brand-badge">Cordiant</div>
+                    <div class="product-image">
+                        <img src="https://irkutsk.avtoshina24.ru/goodsimg/a963b7d4-2d11-11ee-80fb-b4969152597d.jpg" alt="Cordiant Snow Cross 2 SUV">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">SNOW CROSS 2 SUV</h3>
+                        <ul class="product-specs">
+                            <li><strong><i class="fas fa-ruler-combined"></i> Size:</strong> 205/65 R16 SUV</li>
+                            <li><strong><i class="fas fa-weight-hanging"></i> Load/Speed:</strong> 95T</li>
+                            <li><strong><i class="fas fa-layer-group"></i> Tread Depth:</strong> 10.0 mm</li>
+                            <li><strong><i class="fas fa-tachometer-alt"></i> Pattern:</strong> Winter SUV</li>
+                            <li><strong><i class="fas fa-boxes"></i> MOQ:</strong> 40 Units</li>
+                        </ul>
+                        <div class="cert-badges">
+                            <span class="cert-badge">ISO 9001</span>
+                            <span class="cert-badge">E-MARK</span>
+                        </div>
+                        <a href="https://wa.me/9647719639457?text=Inquiry:%20Bulk%20Quote%20for%20Cordiant%20Snow%20Cross%202%20SUV" target="_blank" class="btn-quote">Request Bulk Quote <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product 3: JK Tyre Ranger H/T -->
+                <div class="product-card gsap-catalog-item" data-category="passenger" data-brand="jktyre">
+                    <div class="brand-badge">JK Tyre</div>
+                    <div class="product-image">
+                        <img src="https://dwzytf8fljslz.cloudfront.net/large_RANGER_HT_1_5b71d4ae86.png?format=auto&width=640&quality=75" alt="JK Tyre Ranger H/T">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">RANGER H/T</h3>
+                        <ul class="product-specs">
+                            <li><strong><i class="fas fa-ruler-combined"></i> Size:</strong> 205/60R16</li>
+                            <li><strong><i class="fas fa-weight-hanging"></i> Load/Speed:</strong> 92H</li>
+                            <li><strong><i class="fas fa-layer-group"></i> Tread Depth:</strong> 8.0 mm</li>
+                            <li><strong><i class="fas fa-tachometer-alt"></i> Pattern:</strong> Highway</li>
+                            <li><strong><i class="fas fa-boxes"></i> MOQ:</strong> 60 Units</li>
+                        </ul>
+                        <div class="cert-badges">
+                            <span class="cert-badge">ISO 9001</span>
+                            <span class="cert-badge">DOT</span>
+                        </div>
+                        <a href="https://wa.me/9647719639457?text=Inquiry:%20Bulk%20Quote%20for%20JK%20Tyre%20Ranger%20H/T" target="_blank" class="btn-quote">Request Bulk Quote <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product 4: Kenda Vezda Touring 4S+ KR221 -->
+                <div class="product-card gsap-catalog-item" data-category="passenger" data-brand="kenda">
+                    <div class="brand-badge">Kenda</div>
+                    <div class="product-image">
+                        <img src="https://automotive.kendatire.com/media/1045062/kr221_kenda_vezda_touring_4splus_45degreeleft_800x800-1.png" alt="Kenda VEZDA Touring 4S+ KR221">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">VEZDA Touring 4S+</h3>
+                        <ul class="product-specs">
+                            <li><strong><i class="fas fa-ruler-combined"></i> Size:</strong> 185/65R15</li>
+                            <li><strong><i class="fas fa-weight-hanging"></i> Load/Speed:</strong> 88H</li>
+                            <li><strong><i class="fas fa-layer-group"></i> Tread Depth:</strong> 8.2 mm</li>
+                            <li><strong><i class="fas fa-tachometer-alt"></i> Pattern:</strong> All-Season</li>
+                            <li><strong><i class="fas fa-boxes"></i> MOQ:</strong> 80 Units</li>
+                        </ul>
+                        <div class="cert-badges">
+                            <span class="cert-badge">DOT</span>
+                            <span class="cert-badge">E-MARK</span>
+                        </div>
+                        <a href="https://wa.me/9647719639457?text=Inquiry:%20Bulk%20Quote%20for%20Kenda%20VEZDA%20Touring%204S+" target="_blank" class="btn-quote">Request Bulk Quote <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product 5: Hifly HF201 -->
+                <div class="product-card gsap-catalog-item" data-category="passenger" data-brand="hifly">
+                    <div class="brand-badge">Hifly</div>
+                    <div class="product-image">
+                        <img src="https://hifly-tires.com/wp-content/uploads/2020/10/HF201.png" alt="Hifly HF201">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">HF201</h3>
+                        <ul class="product-specs">
+                            <li><strong><i class="fas fa-ruler-combined"></i> Size:</strong> 185/60HR14</li>
+                            <li><strong><i class="fas fa-weight-hanging"></i> Load/Speed:</strong> 82H</li>
+                            <li><strong><i class="fas fa-layer-group"></i> Tread Depth:</strong> 7.5 mm</li>
+                            <li><strong><i class="fas fa-tachometer-alt"></i> Pattern:</strong> All-Season</li>
+                            <li><strong><i class="fas fa-boxes"></i> MOQ:</strong> 100 Units</li>
+                        </ul>
+                        <div class="cert-badges">
+                            <span class="cert-badge">DOT</span>
+                            <span class="cert-badge">GCC</span>
+                        </div>
+                        <a href="https://wa.me/9647719639457?text=Inquiry:%20Bulk%20Quote%20for%20Hifly%20HF201" target="_blank" class="btn-quote">Request Bulk Quote <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Product 6: Rovelo Ridgetrak A/T -->
+                <div class="product-card gsap-catalog-item" data-category="offroad" data-brand="rovelo">
+                    <div class="brand-badge">Rovelo</div>
+                    <div class="product-image">
+                        <img src="https://i5.walmartimages.com/seo/Rovelo-Ridgetrak-A-T-II-235-70R16-106S-BSW_dc840de0-4554-4392-a0bf-f124f1aa98ad.ae22dd0e98114039a665cf9b40242d5a.jpeg?odnHeight=573&odnWidth=573&odnBg=FFFFFF" alt="Rovelo Ridgetrak A/T">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ridgetrak A/T</h3>
+                        <ul class="product-specs">
+                            <li><strong><i class="fas fa-ruler-combined"></i> Size:</strong> 235/70R16</li>
+                            <li><strong><i class="fas fa-weight-hanging"></i> Load/Speed:</strong> 106S</li>
+                            <li><strong><i class="fas fa-layer-group"></i> Tread Depth:</strong> 11.5 mm</li>
+                            <li><strong><i class="fas fa-tachometer-alt"></i> Pattern:</strong> All-Terrain</li>
+                            <li><strong><i class="fas fa-boxes"></i> MOQ:</strong> 40 Units</li>
+                        </ul>
+                        <div class="cert-badges">
+                            <span class="cert-badge">DOT</span>
+                            <span class="cert-badge">ISO 9001</span>
+                        </div>
+                        <a href="https://wa.me/9647719639457?text=Inquiry:%20Bulk%20Quote%20for%20Rovelo%20Ridgetrak%20A/T" target="_blank" class="btn-quote">Request Bulk Quote <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <i class="fas fa-search-minus"></i>
+                    <h3>No Inventory Found</h3>
+                    <p>There are currently no tires matching this specific brand and category combination.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer-bottom">
+            &copy; 2026 Baz Kirkuk Wholesale Company. All Rights Reserved.
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* ---------- 1. Lenis Smooth Scroll ---------- */
+        const lenis = new Lenis({ duration: 1.2, smooth: true });
+        function raf(time) { 
+            lenis.raf(time); 
+            requestAnimationFrame(raf); 
+        }
+        requestAnimationFrame(raf);
+
+        /* ---------- 2. GSAP & ScrollTrigger ---------- */
+        gsap.registerPlugin(ScrollTrigger);
+
+        /* ---------- 3. Preloader ---------- */
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('loader-wrapper');
+            const main = document.querySelector('main');
+
+            setTimeout(() => {
+                if (preloader) {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => {
+                        preloader.style.visibility = 'hidden';
+                        if (main) main.classList.add('visible');
+                        
+                        initAnimations();
+                        updateNavbarActiveState();
+                        generateBreadcrumb();
+                    }, 400);
+                }
+            }, 300);
+        });
+
+        /* ---------- 4. Navbar Active State ---------- */
+        function updateNavbarActiveState() {
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const allLinks = document.querySelectorAll('.nav-links li a, .mobile-nav-overlay ul li a');
+
+            allLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+
+                if (path.includes('about.html')) {
+                    if (href.includes('about.html')) link.classList.add('active');
+                } else if (path.includes('tires.html')) {
+                    if (href.includes('tires.html')) link.classList.add('active');
+                } else {
+                    if (href === 'index.html' || href === './' || href === '/' || href === '') {
+                        link.classList.add('active');
+                    }
+                }
+            });
+        }
+
+        /* ---------- 5. Dynamic Breadcrumb ---------- */
+        function generateBreadcrumb() {
+            const breadcrumbList = document.getElementById('breadcrumb-list');
+            if (!breadcrumbList) return;
+
+            breadcrumbList.innerHTML = '';
+            
+            let currentPath = window.location.pathname.split('/').filter(p => p && p !== 'index.html');
+            let activeTitle = '';
+
+            if (currentPath.length > 0) {
+                let lastSegment = currentPath[currentPath.length - 1].replace('.html', '');
+                
+                if (lastSegment !== 'index' && lastSegment !== '') {
+                    if (lastSegment === 'tires') {
+                        activeTitle = 'Wholesale Catalog';
+                    } else if (lastSegment === 'about') {
+                        activeTitle = 'About Us';
+                    } else {
+                        activeTitle = lastSegment.replace(/-/g, ' ');
+                        activeTitle = activeTitle.charAt(0).toUpperCase() + activeTitle.slice(1);
+                    }
+                }
+            }
+
+            if (!activeTitle) {
+                breadcrumbList.innerHTML = '<li class="active">Home</li>';
+            } else {
+                breadcrumbList.innerHTML = `
+                    <li><a href="index.html">Home</a></li>
+                    <li><i class="fas fa-chevron-right"></i></li>
+                    <li class="active">${activeTitle}</li>
+                `;
+            }
+        }
+
+        /* ---------- 6. Animations & Filtering ---------- */
+        function initAnimations() {
+            // Sayfa başlık animasyonları
+            gsap.from('.gsap-fade-up', {
+                y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out'
+            });
+
+            // KATALOG KARTLARI: Önce gizle, sonra ScrollTrigger ile aç
+            gsap.set(".gsap-catalog-item", { opacity: 0, y: 50 });
+
+            ScrollTrigger.batch(".gsap-catalog-item", {
+                start: "top 95%", // Ekranın %95'ine girdiği an başlat
+                once: true,
+                onEnter: batch => gsap.to(batch, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: "power3.out",
+                    overwrite: true
+                })
+            });
+
+            // Filtreleme Mantığı
+            const catBtns = document.querySelectorAll('.cat-btn');
+            const brandBtns = document.querySelectorAll('.brand-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            const emptyState = document.getElementById('empty-state');
+
+            let activeCategory = 'all';
+            let activeBrand = 'all';
+
+            function filterCatalog() {
+                let visibleCount = 0;
+
+                productCards.forEach(card => {
+                    const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+                    const brandMatch = activeBrand === 'all' || card.dataset.brand === activeBrand;
+
+                    if (categoryMatch && brandMatch) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                        // Filtrelendiğinde kartları anında görünür yap
+                        gsap.to(card, 
+                            { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'power2.out', overwrite: true }
+                        );
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    emptyState.style.display = 'block';
+                    gsap.fromTo(emptyState, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+                } else {
+                    emptyState.style.display = 'none';
+                }
+
+                ScrollTrigger.refresh();
+            }
+
+            // Kategori Tıklama
+            catBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    catBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.dataset.category;
+                    filterCatalog();
+                });
+            });
+
+            // Marka Tıklama
+            brandBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    brandBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeBrand = btn.dataset.brand;
+                    filterCatalog();
+                });
+            });
+
+            /* ---------- 7. Sticky Filter Shadow & Hamburger ---------- */
+            const filterSection = document.getElementById('filter-section');
+            
+            lenis.on('scroll', ({ scroll }) => {
+                if (scroll > 150) {
+                    filterSection.classList.add('scrolled');
+                } else {
+                    filterSection.classList.remove('scrolled');
+                }
+
+                const hamburgerToggle = document.getElementById('hamburger-toggle');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (hamburgerToggle && hamburgerToggle.checked) {
+                    hamburgerToggle.checked = false;
+                    if (mobileMenu) mobileMenu.classList.remove('active');
+                }
+            });
+
+            document.addEventListener('change', (e) => {
+                if (e.target.id === 'hamburger-toggle') {
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (mobileMenu) mobileMenu.classList.toggle('active', e.target.checked);
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('mobile-link')) {
+                    const hamburgerToggle = document.getElementById('hamburger-toggle');
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (hamburgerToggle) hamburgerToggle.checked = false;
+                    if (mobileMenu) mobileMenu.classList.remove('active');
+                }
+            });
+
+            /* ---------- 8. Theme Toggle ---------- */
+            const themeToggle = document.getElementById('checkboxInput');
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                if (themeToggle) themeToggle.checked = true;
+            }
+            if (themeToggle) {
+                themeToggle.addEventListener('change', () => {
+                    if (themeToggle.checked) {
+                        document.body.classList.add('dark-mode');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        document.body.classList.remove('dark-mode');
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
+            }
+        }
+    })();
+    </script>
+</body>
+</html>
